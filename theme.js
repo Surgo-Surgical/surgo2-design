@@ -1,40 +1,40 @@
 // theme.js
-// ─────────────────────────────────────────────────────────────────────────────
-// SURGO 2.0 — CENTRAL DESIGN SYSTEM
-// Single source of truth for every visual decision across all Surgo 2.0 apps.
-// Change a value here, update this package in each app, redeploy — done.
+// ─────────────────────────────────────────────────────────────────────────
+// SURGO 2.0 — DESIGN TOKENS
+// Single source of truth for colors, type, spacing, radius, shadow, and
+// transitions across every Surgo 2.0 app (surgo-2, surgo-sync-monitor, etc).
 //
-// SOURCE: values are taken directly from the live surgomed Shopify theme
-// (Hjeff99/surgomed-shopify-theme, config/settings_data.json, "Enterprise"
-// preset — the currently installed/live preset) and DESIGN.md in that repo.
-// This keeps every internal tool visually aligned with surgomed.com.
+// Sourced from the live surgomed Shopify theme, "Enterprise" preset
+// (surgomed-shopify-theme/config/settings_data.json + DESIGN.md), so the
+// internal platform stays visually aligned with surgomed.com.
 //
-// DEVIATION FROM THE WEBSITE: body font size is scaled down from the site's
-// 18px (correct for a marketing site read at arm's length) to 13-14px, which
-// suits dense internal dashboards and data tables. Everything else — colors,
-// font family, weights, radius, borders — matches the website exactly.
-// ─────────────────────────────────────────────────────────────────────────────
+// One change here, re-import in each app, redeploy that app — done.
+// Body/UI text sizes are scaled down from the 18px marketing-site base for
+// dashboard density; colors, font family, and radius are carried as-is.
+// ─────────────────────────────────────────────────────────────────────────
 
 export const theme = {
 
-  // ── BRAND COLOURS ────────────────────────────────────────────────────────
-  // Source: settings_data.json "Enterprise" preset (live)
+  // ── BRAND COLOURS ─────────────────────────────────────────────────────
+  // Source: surgomed-shopify-theme DESIGN.md + config/settings_data.json
+  // ("Enterprise" preset — the live, installed preset as of July 2026)
   colors: {
-    // Primary — navy. Headings, nav, dark sections, primary UI.
+    // Primary — navy. Headings, nav, dark sections, primary/alt buttons.
     primary:        '#0D2B45',
-    primaryHover:   '#0A2238', // dark gradient end, used as navy hover state
-    primaryLight:   '#EBF2FA', // derived light tint for icon backgrounds/badges
+    primaryHover:   '#0A2238', // dark gradient end / navy hover state
+    primaryLight:   '#EBF2FA',
 
-    // Secondary — green. CTAs, links, buttons, highlights, borders.
+    // Secondary — green. CTAs, links, Buy Now, check icons, borders.
     secondary:      '#008348',
-    secondaryHover: '#005330', // green dark from gradient
-    secondaryLight: '#E6F4F1', // derived light tint
+    secondaryHover: '#005330', // green dark / gradient start
+    secondaryLight: '#E6F4F1',
 
     // Accent — amber. Star ratings, promo highlights.
     accent:         '#F0A500',
 
-    // Status colours (mapped from Shopify product labels + sensible extensions)
-    success:        '#008348', // matches "new" label bg
+    // Status colours
+    // success/new-label and secondary green are the same brand green.
+    success:        '#008348',
     successLight:   '#f0fdf4',
     successBorder:  '#bbf7d0',
 
@@ -42,6 +42,9 @@ export const theme = {
     warningLight:   '#fffbeb',
     warningBorder:  '#fde68a',
 
+    // danger uses the site's sold-out navy is NOT used here — sold-out on
+    // the site is navy, but for internal dashboards red communicates
+    // "error/failed" more clearly than navy would. Using a standard red.
     danger:         '#dc2626',
     dangerLight:    '#fef2f2',
     dangerBorder:   '#fecaca',
@@ -59,35 +62,35 @@ export const theme = {
 
     // Text
     textPrimary:    '#1A2E3B', // text_color
-    textSecondary:  '#5a7080', // panel/label muted text
+    textSecondary:  '#5a7080', // muted / label color
     textMuted:      '#5a7080',
     textLight:      '#8a9aa5',
-    textDisabled:   '#cccccc',
+    textDisabled:   '#c3ccd2',
   },
 
-  // ── TYPOGRAPHY ───────────────────────────────────────────────────────────
-  // Source: settings_data.json — heading_font: dm_sans_n7, body_font: dm_sans_n4
+  // ── TYPOGRAPHY ────────────────────────────────────────────────────────
+  // Font family matches the live site exactly (DM Sans, heading weight 700,
+  // body weight 400). Sizes are NOT copied 1:1 from the marketing site
+  // (18px body) — scaled down for dense, data-heavy internal dashboards.
   typography: {
     fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-
     headingWeight: 700, // dm_sans_n7
-    bodyWeight:    400, // dm_sans_n4
+    bodyWeight: 400,    // dm_sans_n4
 
-    // Site uses 18px body — scaled down here for dashboard density (see header note)
     size: {
       xs:    10,
       sm:    11,
-      base:  13,
+      base:  13, // internal-tool body size (site uses 18px; too large for dashboards)
       md:    14,
       lg:    16,
-      xl:    18,
-      '2xl': 20,
-      '3xl': 24,
-      '4xl': 28,
+      xl:    20,
+      '2xl': 24,
+      '3xl': 28,
+      '4xl': 32,
     },
 
     weight: {
-      normal:   400,
+      regular:  400,
       medium:   500,
       semibold: 600,
       bold:     700,
@@ -98,17 +101,15 @@ export const theme = {
       normal: '0px',
       wide:   '0.5px',
       wider:  '1px',
-      widest: '2px',
+      widest: '0.06em', // matches site's section-label tracking exactly
     },
 
-    lineHeight: {
-      tight:   1.3,
-      base:    1.6,
-      relaxed: 1.7,
-    },
+    // Site headings are NOT uppercase (heading_uppercase: false in the
+    // live Enterprise preset) — only small section labels use uppercase.
+    headingUppercase: false,
   },
 
-  // ── SPACING ──────────────────────────────────────────────────────────────
+  // ── SPACING ───────────────────────────────────────────────────────────
   spacing: {
     xs:      4,
     sm:      8,
@@ -116,56 +117,54 @@ export const theme = {
     lg:      16,
     xl:      24,
     '2xl':   32,
-    '3xl':   48, // matches site's section_gap: 48
+    '3xl':   48, // matches site's section_gap (48px)
     page:    48,
     section: 28,
   },
 
-  // ── SHAPE ────────────────────────────────────────────────────────────────
-  // Source: settings_data.json — input_button_border_radius: 26, drawer: 16
+  // ── SHAPE ─────────────────────────────────────────────────────────────
+  // Pill-shaped buttons/inputs and generous drawer radius match the live
+  // site's Enterprise preset exactly (input_button_border_radius: 26,
+  // drawer_border_radius: 16).
   radius: {
     none: 0,
     sm:   4,
     md:   8,
-    lg:   16,   // matches drawer_border_radius
-    xl:   26,   // matches input_button_border_radius (site's pill buttons)
+    lg:   16,  // matches site drawer radius
+    xl:   26,  // matches site button/input radius (pill)
     full: 9999,
   },
 
   borderWidth: {
-    thin:   1,
-    normal: 2, // matches input_button_border_width: 2
+    thin: 1,
+    thick: 2, // matches site's input_button_border_width
   },
 
-  // ── SHADOWS ──────────────────────────────────────────────────────────────
+  // ── SHADOWS ───────────────────────────────────────────────────────────
   shadow: {
     none:  'none',
-    sm:    '0 1px 3px rgba(13, 43, 69, 0.06)',
-    md:    '0 4px 12px rgba(13, 43, 69, 0.08)',
-    lg:    '0 8px 24px rgba(13, 43, 69, 0.10)',
-    modal: '0 20px 60px rgba(13, 43, 69, 0.15)',
+    sm:    '0 1px 3px rgba(13,43,69,0.06)',
+    md:    '0 4px 12px rgba(13,43,69,0.08)',
+    lg:    '0 8px 24px rgba(13,43,69,0.10)',
+    modal: '0 20px 60px rgba(13,43,69,0.15)',
   },
 
-  // ── TRANSITIONS ──────────────────────────────────────────────────────────
+  // ── TRANSITIONS ───────────────────────────────────────────────────────
   transition: {
     fast:   'all 0.1s ease',
     normal: 'all 0.2s ease',
     slow:   'all 0.3s ease',
   },
 
-  // ── PRODUCT/STATUS LABELS ────────────────────────────────────────────────
-  // Source: settings_data.json label colors — useful reference for badges
-  // that need to visually match the website's own status labels.
-  siteLabels: {
-    soldOut: { bg: '#0D2B45', text: '#ffffff' },
-    new:     { bg: '#008348', text: '#ffffff' },
-    sale:    { bg: '#aa1155', text: '#ffffff' },
-    preorder:{ bg: '#00a6ed', text: '#ffffff' },
-    custom:  { bg: '#008348', text: '#ffffff' },
+  // ── LAYOUT ────────────────────────────────────────────────────────────
+  layout: {
+    maxPageWidth: 1260, // matches site max_page_width
   },
 };
 
-// ── CSS CUSTOM PROPERTIES ────────────────────────────────────────────────────
+// ── CSS CUSTOM PROPERTIES ──────────────────────────────────────────────
+// Generates the :root block for globals.css. Import and call once per app,
+// or just import globals.css directly (already includes this output).
 export function getThemeCSS() {
   const c = theme.colors;
   const t = theme.typography;
@@ -178,7 +177,6 @@ export function getThemeCSS() {
       --color-secondary-hover:  ${c.secondaryHover};
       --color-secondary-light:  ${c.secondaryLight};
       --color-accent:           ${c.accent};
-
       --color-success:          ${c.success};
       --color-success-light:    ${c.successLight};
       --color-success-border:   ${c.successBorder};
@@ -191,31 +189,28 @@ export function getThemeCSS() {
       --color-info:             ${c.info};
       --color-info-light:       ${c.infoLight};
       --color-info-border:      ${c.infoBorder};
-
       --color-white:            ${c.white};
       --color-background:       ${c.background};
       --color-surface:          ${c.surface};
       --color-border:           ${c.border};
       --color-border-light:     ${c.borderLight};
-
       --color-text-primary:     ${c.textPrimary};
       --color-text-secondary:   ${c.textSecondary};
       --color-text-muted:       ${c.textMuted};
       --color-text-light:       ${c.textLight};
-      --color-text-disabled:    ${c.textDisabled};
-
       --font-family:            ${t.fontFamily};
-      --radius-sm:               ${theme.radius.sm}px;
-      --radius-md:               ${theme.radius.md}px;
-      --radius-lg:               ${theme.radius.lg}px;
-      --radius-xl:               ${theme.radius.xl}px;
+      --radius-sm:              ${theme.radius.sm}px;
+      --radius-md:              ${theme.radius.md}px;
+      --radius-lg:              ${theme.radius.lg}px;
+      --radius-xl:              ${theme.radius.xl}px;
+      --radius-full:            ${theme.radius.full}px;
     }
   `;
 }
 
-// ── CONVENIENCE HELPERS ──────────────────────────────────────────────────────
-// Ready-made style objects for common elements, matching the website's own
-// button/input conventions (26px pill radius, 2px borders, DM Sans).
+// ── CONVENIENCE STYLE HELPERS ───────────────────────────────────────────
+// Ready-made style objects for common elements — same shape as the pattern
+// already used in surgo-quotematch's theme.js, updated to Surgo 2.0 values.
 export const T = {
 
   card: {
@@ -232,11 +227,11 @@ export const T = {
   },
 
   btnPrimary: {
-    padding:       '10px 22px',
+    padding:       '10px 20px',
     fontSize:      theme.typography.size.base,
     fontWeight:    theme.typography.weight.semibold,
-    border:        `${theme.borderWidth.normal}px solid ${theme.colors.primary}`,
-    borderRadius:  theme.radius.xl,
+    border:        `${theme.borderWidth.thick}px solid ${theme.colors.primary}`,
+    borderRadius:  theme.radius.xl, // pill, matches site
     background:    theme.colors.primary,
     color:         theme.colors.white,
     cursor:        'pointer',
@@ -245,10 +240,10 @@ export const T = {
   },
 
   btnSecondary: {
-    padding:       '10px 22px',
+    padding:       '10px 20px',
     fontSize:      theme.typography.size.base,
     fontWeight:    theme.typography.weight.semibold,
-    border:        `${theme.borderWidth.normal}px solid ${theme.colors.secondary}`,
+    border:        `${theme.borderWidth.thick}px solid ${theme.colors.secondary}`,
     borderRadius:  theme.radius.xl,
     background:    theme.colors.secondary,
     color:         theme.colors.white,
@@ -258,10 +253,10 @@ export const T = {
   },
 
   btnOutline: {
-    padding:       '9px 20px',
+    padding:       '9px 18px',
     fontSize:      theme.typography.size.base,
     fontWeight:    theme.typography.weight.semibold,
-    border:        `${theme.borderWidth.normal}px solid ${theme.colors.primary}`,
+    border:        `${theme.borderWidth.thick}px solid ${theme.colors.primary}`,
     borderRadius:  theme.radius.xl,
     background:    'transparent',
     color:         theme.colors.primary,
@@ -271,7 +266,7 @@ export const T = {
   },
 
   btnDanger: {
-    padding:       '10px 22px',
+    padding:       '10px 20px',
     fontSize:      theme.typography.size.base,
     fontWeight:    theme.typography.weight.semibold,
     border:        'none',
@@ -296,9 +291,9 @@ export const T = {
 
   input: {
     width:        '100%',
-    padding:      '10px 16px',
+    padding:      '10px 14px',
     fontSize:     theme.typography.size.md,
-    border:       `${theme.borderWidth.normal}px solid ${theme.colors.border}`,
+    border:       `${theme.borderWidth.thick}px solid ${theme.colors.border}`,
     borderRadius: theme.radius.xl,
     outline:      'none',
     color:        theme.colors.textPrimary,
@@ -312,7 +307,7 @@ export const T = {
     fontSize:      theme.typography.size.xs,
     color:         theme.colors.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: theme.typography.tracking.wide,
+    letterSpacing: theme.typography.tracking.widest,
     fontWeight:    theme.typography.weight.semibold,
     marginBottom:  8,
   },
@@ -321,7 +316,7 @@ export const T = {
     fontSize:      theme.typography.size.xs,
     color:         theme.colors.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: theme.typography.tracking.wide,
+    letterSpacing: theme.typography.tracking.widest,
     fontWeight:    theme.typography.weight.semibold,
   },
 
@@ -385,7 +380,7 @@ export const T = {
     fontWeight:    theme.typography.headingWeight,
     margin:        0,
     letterSpacing: theme.typography.tracking.tight,
-    color:         theme.colors.primary,
+    color:         theme.colors.textPrimary,
   },
 
   divider: {
