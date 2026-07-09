@@ -1,11 +1,13 @@
 {
   "name": "surgo2-design",
-  "version": "1.0.0",
-  "description": "Design tokens and global CSS shared by every Surgo 2.0 app.",
+  "version": "1.1.0",
+  "description": "Design tokens, global CSS, and brand assets shared by every Surgo 2.0 app.",
   "main": "theme.js",
   "files": [
     "theme.js",
-    "globals.css"
+    "globals.css",
+    "logo.png",
+    "index.js"
   ],
   "license": "UNLICENSED"
 }
