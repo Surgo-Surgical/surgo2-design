@@ -11,6 +11,13 @@
 // One change here, re-import in each app, redeploy that app — done.
 // Body/UI text sizes are scaled down from the 18px marketing-site base for
 // dashboard density; colors, font family, and radius are carried as-is.
+//
+// Dec 13 2026 (HJ: "the whole PIM is grey and washed out, hard to read"):
+// readability pass. Body 13 -> 15px, nothing below 12px. Muted text
+// #5a7080 -> #475867 (7.3:1 on white) and light text #8a9aa5 -> #64748b
+// (4.8:1; was 2.9:1, below the 4.5:1 minimum for normal text). Borders
+// #e8eef2 -> #d5dee5 and background #F7F9FB -> #F1F4F7 so cards and rows
+// separate. globals.css matches.
 // ─────────────────────────────────────────────────────────────────────────
 
 export const theme = {
@@ -55,16 +62,16 @@ export const theme = {
 
     // Neutrals
     white:          '#ffffff',
-    background:     '#F7F9FB', // color_scheme_1_bg / panel_bg_color
+    background:     '#F1F4F7', // Dec 13 2026: was #F7F9FB (too close to white)
     surface:        '#ffffff', // card_bg_color
-    border:         '#e8eef2', // card_border_color / coll_border_color
-    borderLight:    '#f0f4f7',
+    border:         '#d5dee5', // Dec 13 2026: was #e8eef2 (borders invisible)
+    borderLight:    '#e6ecf0', // Dec 13 2026: was #f0f4f7
 
     // Text
     textPrimary:    '#1A2E3B', // text_color
-    textSecondary:  '#5a7080', // muted / label color
-    textMuted:      '#5a7080',
-    textLight:      '#8a9aa5',
+    textSecondary:  '#475867', // Dec 13 2026: was #5a7080
+    textMuted:      '#475867', // Dec 13 2026: was #5a7080
+    textLight:      '#64748b', // Dec 13 2026: was #8a9aa5 (failed contrast)
     textDisabled:   '#c3ccd2',
   },
 
@@ -78,10 +85,10 @@ export const theme = {
     bodyWeight: 400,    // dm_sans_n4
 
     size: {
-      xs:    10,
-      sm:    11,
-      base:  13, // internal-tool body size (site uses 18px; too large for dashboards)
-      md:    14,
+      xs:    12, // Dec 13 2026: was 10
+      sm:    13, // Dec 13 2026: was 11
+      base:  15, // Dec 13 2026: was 13 (too small and thin to read)
+      md:    15, // Dec 13 2026: was 14
       lg:    16,
       xl:    20,
       '2xl': 24,
@@ -109,7 +116,7 @@ export const theme = {
     headingUppercase: false,
   },
 
-  // ── SPACING ───────────────────────────────────────────────────────────
+  // ── SPACING ───────────────────────────────────────────────────────────────
   spacing: {
     xs:      4,
     sm:      8,
@@ -122,7 +129,7 @@ export const theme = {
     section: 28,
   },
 
-  // ── SHAPE ─────────────────────────────────────────────────────────────
+  // ── SHAPE ─────────────────────────────────────────────────────────────────
   // Pill-shaped buttons/inputs and generous drawer radius match the live
   // site's Enterprise preset exactly (input_button_border_radius: 26,
   // drawer_border_radius: 16).
@@ -140,7 +147,7 @@ export const theme = {
     thick: 2, // matches site's input_button_border_width
   },
 
-  // ── SHADOWS ───────────────────────────────────────────────────────────
+  // ── SHADOWS ───────────────────────────────────────────────────────────────
   shadow: {
     none:  'none',
     sm:    '0 1px 3px rgba(13,43,69,0.06)',
@@ -156,13 +163,13 @@ export const theme = {
     slow:   'all 0.3s ease',
   },
 
-  // ── LAYOUT ────────────────────────────────────────────────────────────
+  // ── LAYOUT ──────────────────────────────────────────────────────────────
   layout: {
     maxPageWidth: 1260, // matches site max_page_width
   },
 };
 
-// ── CSS CUSTOM PROPERTIES ──────────────────────────────────────────────
+// ── CSS CUSTOM PROPERTIES ──────────────────────────────────────────────────
 // Generates the :root block for globals.css. Import and call once per app,
 // or just import globals.css directly (already includes this output).
 export function getThemeCSS() {
@@ -208,7 +215,7 @@ export function getThemeCSS() {
   `;
 }
 
-// ── CONVENIENCE STYLE HELPERS ───────────────────────────────────────────
+// ── CONVENIENCE STYLE HELPERS ───────────────────────────────────────────────
 // Ready-made style objects for common elements — same shape as the pattern
 // already used in surgo-quotematch's theme.js, updated to Surgo 2.0 values.
 export const T = {
