@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import './components.css';
+
 /* globals.css
    ─────────────────────────────────────────────────────────────────────
    SURGO 2.0 — GLOBAL BASE STYLES
@@ -6,6 +9,10 @@
    or call getThemeCSS() from theme.js if your build step supports it.
    Dec 13 2026: readability pass, matches theme.js (body 15px, labels 12px,
    darker muted text, visible borders).
+   Dec 14 2026 v2.0 (HJ: "looks like DOS in the 80s", wants modern and
+   sleek): loads DM Sans (it was named but never loaded, so Windows showed
+   Segoe UI) and imports components.css (shared .s-* classes, softer
+   background, card shadows). See README.
    ───────────────────────────────────────────────────────────────────── */
 
 :root {
